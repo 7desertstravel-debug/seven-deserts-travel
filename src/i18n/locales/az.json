@@ -1,0 +1,95 @@
+{
+  "brand": "7 Deserts",
+  "tagline": "Ekspert bələdçilər ilə Omanı kəşf edin",
+  "nav": {
+    "home": "Ana səhifə",
+    "tours": "Turlar",
+    "about": "Haqqımızda",
+    "visa": "Viza",
+    "rentCar": "Avtomobil icarəsi",
+    "contact": "Əlaqə",
+    "more": "Daha çox"
+  },
+  "hero": {
+    "title": "Omanın sehrini yaşayın",
+    "subtitle": "Qızıl səhralardan qədim qalalara, bülöv çay vadilərindən dağ macəralarına — Sultanlıq üzrə seçilmiş səyahətlər.",
+    "ctaTours": "Turlara bax",
+    "ctaBook": "İndi rezerv et"
+  },
+  "home": {
+    "featured": "Seçilmiş təcrübələr",
+    "categories": "Tur kateqoriyaları",
+    "whyTitle": "Niyə bizimlə səyahət etməlisiniz",
+    "why1": "Peşəkar omanlı bələdçilər",
+    "why2": "Hər səyahətçi üçün fərdi paketlər",
+    "why3": "Məsuliyyətli turizm",
+    "location": "Oman Sultanlığı",
+    "statTours": "Turlar",
+    "statCategories": "Kateqoriyalar",
+    "statGuides": "Omanlı bələdçilər",
+    "statSupport": "Dəstək",
+    "showcaseLabel": "Omanı kəşf edin",
+    "showcaseTitle": "Səhra qumları, qədim qalalar və gizli vadilər",
+    "showcaseDesc": "Ekspedisiyalarımız yalnız peşəkar omanlı bələdçilər tərəfindən aparılır, çünki yerli qonaqpərvərlik, ənənəvi dəyərlər və həyat tərzini yalnız onlar tanıda bilər.",
+    "ctaTitle": "Omanı kəşf etməyə hazırsınız?",
+    "ctaDesc": "Gündəlik turlar, çoxgünlük paketlər və macəra təcrübələrimizə baxın."
+  },
+  "tours": {
+    "title": "Turlarımız",
+    "subtitle": "Oman üzrə gündəlik səfərlər, çoxgünlük paketlər və macəra turlarına baxın.",
+    "viewDetails": "Ətraflı bax",
+    "bookNow": "Bu turu rezerv et",
+    "includes": "Qeydlər və daxil olanlar",
+    "back": "Turlara qayıt",
+    "allCategories": "Bütün kateqoriyalar",
+    "noTours": "Bu kateqoriyada tur tapılmadı."
+  },
+  "booking": {
+    "title": "Turunuzu rezerv edin",
+    "date": "Səyahət tarixi",
+    "guests": "Qonaq sayı",
+    "name": "Tam ad",
+    "email": "E-poçt",
+    "phone": "Telefon",
+    "notes": "Xüsusi istəklər",
+    "submit": "Rezervasiya sorğusu göndər",
+    "success": "Təşəkkürlər! Sorğunuzu aldıq və rezervasiyanızı təsdiqləmək üçün tezliklə sizinlə əlaqə saxlayacağıq.",
+    "hint": "Komandamız uyğunluğu və qiyməti təsdiqləmək üçün 24 saat ərzində sizinlə əlaqə saxlayacaq."
+  },
+  "pages": {
+    "about": "Haqqımızda",
+    "aboutSubtitle": "Hər səhranı, vadini və qalanı bilən yerli ekspertlərin rəhbərliyində əsl oman səyahətləri.",
+    "visa": "Viza məlumatı",
+    "visaSubtitle": "Səyahətdən əvvəl Oman e-vizasını hazırlamaq üçün lazım olan hər şey.",
+    "rentCar": "Avtomobil icarəsi",
+    "rentCarSubtitle": "Maskat və ətrafında çevik avtomobil icarəsi — hava limanı, gündəlik və uzunmüddətli.",
+    "contact": "Əlaqə"
+  },
+  "contact": {
+    "title": "Əlaqə",
+    "subtitle": "Turlar, vizalar və ya fərdi proqramlar haqqında suallar? Komandamız köməyə hazırdır.",
+    "formTitle": "Bizə mesaj göndərin",
+    "formHint": "Formu doldurun, bir iş günü ərzində cavab verəcəyik.",
+    "subject": "Mövzu",
+    "subjectPlaceholder": "məs. 8 günlük Oman turu sorğusu",
+    "message": "Mesajınız",
+    "messagePlaceholder": "Səyahət tarixləri, qrup ölçüsü və maraqlarınızı yazın…",
+    "submit": "Mesaj göndər",
+    "success": "Təşəkkürlər! E-poçt tətbiqiniz mesajla açılmalıdır. Tezliklə cavab verəcəyik.",
+    "mailBodyIntro": "7 Deserts saytından sorğu:",
+    "emailLabel": "E-poçt",
+    "phoneLabel": "Telefon",
+    "hours": "İş saatları",
+    "hoursValue": "Bazar – Cümə axşamı, 09:00 – 18:00 (GST)",
+    "locationValue": "Maskat, Oman Sultanlığı",
+    "whatsappCta": "WhatsApp-da yazın",
+    "responseNote": "Tez cavab istəyirsiniz? WhatsApp-da yazın və ya iş saatlarında zəng edin."
+  },
+  "footer": {
+    "rights": "Bütün hüquqlar qorunur.",
+    "explore": "Omanı inamla kəşf edin. Qızıl səhralardan dramatik vadilərə, qədim qalalardan təmiz sahillərə — sizi Omanın əsl ürəyinə aparan fərdi səyahətlər hazırlayırıq."
+  },
+  "whatsapp": "WhatsApp-da yazın",
+  "loading": "Yüklənir...",
+  "error": "Xəta baş verdi"
+}

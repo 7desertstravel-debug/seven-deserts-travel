@@ -1,0 +1,95 @@
+{
+  "brand": "7 Deserts",
+  "tagline": "Uzman rehberli turlarla Umman'ı keşfedin",
+  "nav": {
+    "home": "Ana Sayfa",
+    "tours": "Turlar",
+    "about": "Hakkımızda",
+    "visa": "Vize",
+    "rentCar": "Araç Kiralama",
+    "contact": "İletişim",
+    "more": "Daha Fazla"
+  },
+  "hero": {
+    "title": "Umman'ın Büyüsünü Yaşayın",
+    "subtitle": "Altın çöllerden antik kalelere, kristal vadilerden dağ maceralarına — Sultanlık genelinde özenle seçilmiş yolculuklar.",
+    "ctaTours": "Turları Keşfet",
+    "ctaBook": "Hemen Rezervasyon"
+  },
+  "home": {
+    "featured": "Öne Çıkan Deneyimler",
+    "categories": "Tur Kategorileri",
+    "whyTitle": "Neden Bizimle Seyahat Etmelisiniz",
+    "why1": "Profesyonel Ummanlı rehberler",
+    "why2": "Her gezgin için özelleştirilmiş paketler",
+    "why3": "Sorumlu turizm uygulamaları",
+    "location": "Umman Sultanlığı",
+    "statTours": "Turlar",
+    "statCategories": "Kategoriler",
+    "statGuides": "Ummanlı Rehberler",
+    "statSupport": "Destek",
+    "showcaseLabel": "Umman'ı Keşfedin",
+    "showcaseTitle": "Çöl kumulları, antik kaleler ve gizli vadiler",
+    "showcaseDesc": "Gezilerimiz yalnızca profesyonel Ummanlı rehberler tarafından yönetilir; yerel misafirperverliği, geleneksel değerleri ve yaşam tarzını ancak onların tanıtabileceğine inanıyoruz.",
+    "ctaTitle": "Umman'ı keşfetmeye hazır mısınız?",
+    "ctaDesc": "Günübirlik turlardan çok günlük paketlere ve macera deneyimlerine kadar tüm seçeneklerimize göz atın."
+  },
+  "tours": {
+    "title": "Turlarımız",
+    "subtitle": "Umman genelinde günübirlik geziler, çok günlük paketler ve macera turlarına göz atın.",
+    "viewDetails": "Detayları Gör",
+    "bookNow": "Bu Turu Rezerve Et",
+    "includes": "Notlar ve Dahil Olanlar",
+    "back": "Turlara Dön",
+    "allCategories": "Tüm Kategoriler",
+    "noTours": "Bu kategoride tur bulunamadı."
+  },
+  "booking": {
+    "title": "Turunuzu Rezerve Edin",
+    "date": "Seyahat Tarihi",
+    "guests": "Misafir Sayısı",
+    "name": "Ad Soyad",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "notes": "Özel İstekler",
+    "submit": "Rezervasyon Talebi Gönder",
+    "success": "Teşekkürler! Talebinizi aldık ve rezervasyonunuzu onaylamak için yakında sizinle iletişime geçeceğiz.",
+    "hint": "Ekibimiz uygunluk ve fiyatı onaylamak için 24 saat içinde sizinle iletişime geçecek."
+  },
+  "pages": {
+    "about": "Hakkımızda",
+    "aboutSubtitle": "Her çölü, vadiyi ve kaleyi bilen yerel uzmanların öncülüğünde otantik Umman yolculukları.",
+    "visa": "Vize Bilgileri",
+    "visaSubtitle": "Seyahatten önce Umman e-vizenizi hazırlamak için ihtiyacınız olan her şey.",
+    "rentCar": "Araç Kiralama",
+    "rentCarSubtitle": "Maskat ve çevresinde esnek araç kiralama — havalimanı teslimi, günlük ve uzun süreli seçenekler.",
+    "contact": "İletişim"
+  },
+  "contact": {
+    "title": "İletişim",
+    "subtitle": "Turlar, vizeler veya özel programlar hakkında sorularınız mı var? Ekibimiz yardıma hazır.",
+    "formTitle": "Bize mesaj gönderin",
+    "formHint": "Formu doldurun, bir iş günü içinde yanıt verelim.",
+    "subject": "Konu",
+    "subjectPlaceholder": "örn. 8 günlük Umman turu talebi",
+    "message": "Mesajınız",
+    "messagePlaceholder": "Seyahat tarihlerinizi, grup büyüklüğünüzü ve ilgi alanlarınızı yazın…",
+    "submit": "Mesaj Gönder",
+    "success": "Teşekkürler! E-posta uygulamanız mesajınızla açılmalı. En kısa sürede yanıt vereceğiz.",
+    "mailBodyIntro": "7 Deserts web sitesinden talep:",
+    "emailLabel": "E-posta",
+    "phoneLabel": "Telefon",
+    "hours": "Çalışma saatleri",
+    "hoursValue": "Pazar – Perşembe, 09:00 – 18:00 (GST)",
+    "locationValue": "Maskat, Umman Sultanlığı",
+    "whatsappCta": "WhatsApp'tan Yazın",
+    "responseNote": "Hızlı yanıt mı istiyorsunuz? WhatsApp'tan yazın veya çalışma saatlerinde arayın."
+  },
+  "footer": {
+    "rights": "Tüm hakları saklıdır.",
+    "explore": "Umman'ı güvenle keşfedin. Altın çöllerden dramatik vadilere, antik kalelerden bakir kıyılara — sizi Umman'ın gerçek kalbine bağlayan kişiselleştirilmiş yolculuklar tasarlıyoruz."
+  },
+  "whatsapp": "WhatsApp'tan Yazın",
+  "loading": "Yükleniyor...",
+  "error": "Bir hata oluştu"
+}
