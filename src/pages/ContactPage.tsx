@@ -16,6 +16,8 @@ import { CountryCodeSelect } from "@/components/ui/CountryCodeSelect";
 import { images } from "@/lib/images";
 import { useContentSection } from "@/context/SiteContentContext";
 import { FALLBACK_CONTACT } from "@/lib/contactDefaults";
+import { sendEnquiry } from "@/lib/sendEnquiry";
+import { FormSuccess, HoneypotField, SendErrorNotice } from "@/components/ui/FormExtras";
 
 export function ContactPage() {
   const { t } = useTranslation();
@@ -26,21 +28,29 @@ export function ContactPage() {
   const [phone, setPhone] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const body = [
-      t("contact.mailBodyIntro"),
-      "",
-      `${t("booking.name")}: ${fullName}`,
-      `${t("booking.email")}: ${email}`,
-      `${t("booking.phone")}: ${phoneCode} ${phone}`,
-      "",
-      message,
-    ].join("\n");
-
-    const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}&cc=${encodeURIComponent(email)}`;
-    window.location.href = mailto;
+    setStatus("sending");
+    try {
+      await sendEnquiry(
+        {
+          kind: "contact",
+          name: fullName,
+          email,
+          subject,
+          fields: [["Phone", `${phoneCode} ${phone}`]],
+          message,
+        },
+        e.currentTarget,
+      );
+      setStatus("sent");
+      setSubject("");
+      setMessage("");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -59,6 +69,13 @@ export function ContactPage() {
             animate={{ opacity: 1, y: 0 }}
             className="-mt-8 lg:-mt-12"
           >
+            {status === "sent" ? (
+              <FormSuccess
+                title={t("contact.success")}
+                resetLabel={t("form.sendAnother", "Send another message")}
+                onReset={() => setStatus("idle")}
+              />
+            ) : (
             <form
               onSubmit={onSubmit}
               className="glass w-full space-y-5 rounded-3xl p-6 md:p-10"
@@ -138,11 +155,16 @@ export function ContactPage() {
                 />
               </label>
 
-              <Button type="submit" className="w-full gap-2">
+              <HoneypotField />
+
+              {status === "error" && <SendErrorNotice email={contact.email} />}
+
+              <Button type="submit" className="w-full gap-2" disabled={status === "sending"}>
                 <Send className="h-4 w-4" />
-                {t("contact.submit")}
+                {status === "sending" ? t("form.sending", "Sending…") : t("contact.submit")}
               </Button>
             </form>
+            )}
           </motion.div>
 
           <aside className="w-full lg:sticky lg:top-28 lg:self-start">

@@ -146,7 +146,7 @@
     "message": "Tu mensaje",
     "messagePlaceholder": "Cuéntanos sobre tus fechas de viaje, tamaño del grupo e intereses...",
     "submit": "Enviar mensaje",
-    "success": "¡Gracias! Tu cliente de correo debería abrirse con el mensaje listo para enviar.",
+    "success": "¡Gracias! Tu mensaje ha sido enviado. Te responderemos lo antes posible.",
     "mailBodyIntro": "Consulta desde el sitio web de 7 Deserts:",
     "emailLabel": "Correo electrónico",
     "phoneLabel": "Teléfono",
@@ -187,5 +187,9 @@
   },
   "whatsapp": "Chatear en WhatsApp",
   "loading": "Cargando...",
-  "error": "Ocurrió un error"
+  "error": "Ocurrió un error",
+  "form": {
+    "sending": "Enviando…",
+    "sendError": "Lo sentimos, no pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a"
+  }
 }

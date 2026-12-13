@@ -146,7 +146,7 @@
     "message": "Your message",
     "messagePlaceholder": "Tell us about your travel dates, group size, and interests…",
     "submit": "Send Message",
-    "success": "Thank you! Your email app should open with your message ready to send. We'll reply as soon as possible.",
+    "success": "Thank you! Your message has been sent. We'll reply as soon as possible.",
     "mailBodyIntro": "Enquiry from 7 Deserts website:",
     "emailLabel": "Email",
     "phoneLabel": "Phone",
@@ -187,5 +187,9 @@
   },
   "whatsapp": "Chat on WhatsApp",
   "loading": "Loading...",
-  "error": "An error occurred"
+  "error": "An error occurred",
+  "form": {
+    "sending": "Sending…",
+    "sendError": "Sorry, we couldn't send your message. Please try again, or email us at"
+  }
 }

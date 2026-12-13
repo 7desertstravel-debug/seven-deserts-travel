@@ -146,7 +146,7 @@
     "message": "您的留言",
     "messagePlaceholder": "请告诉我们您的出行日期、人数和兴趣…",
     "submit": "发送留言",
-    "success": "谢谢！您的邮件应用应会打开并准备好发送。我们会尽快回复。",
+    "success": "谢谢！您的消息已发送，我们会尽快回复。",
     "mailBodyIntro": "来自 7 Deserts 网站的咨询：",
     "emailLabel": "电子邮件",
     "phoneLabel": "电话",
@@ -187,5 +187,9 @@
   },
   "whatsapp": "WhatsApp 联系",
   "loading": "加载中...",
-  "error": "发生错误"
+  "error": "发生错误",
+  "form": {
+    "sending": "发送中…",
+    "sendError": "抱歉，消息发送失败。请重试，或发送邮件至"
+  }
 }
