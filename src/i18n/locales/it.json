@@ -146,7 +146,7 @@
     "message": "Il tuo messaggio",
     "messagePlaceholder": "Raccontaci date di viaggio, dimensione del gruppo e interessi…",
     "submit": "Invia messaggio",
-    "success": "Grazie! La tua app email dovrebbe aprirsi con il messaggio pronto. Risponderemo al più presto.",
+    "success": "Grazie! Il tuo messaggio è stato inviato. Risponderemo al più presto.",
     "mailBodyIntro": "Richiesta dal sito 7 Deserts:",
     "emailLabel": "Email",
     "phoneLabel": "Telefono",
@@ -187,5 +187,9 @@
   },
   "whatsapp": "Chatta su WhatsApp",
   "loading": "Caricamento...",
-  "error": "Si è verificato un errore"
+  "error": "Si è verificato un errore",
+  "form": {
+    "sending": "Invio in corso…",
+    "sendError": "Spiacenti, non è stato possibile inviare il messaggio. Riprova o scrivici a"
+  }
 }

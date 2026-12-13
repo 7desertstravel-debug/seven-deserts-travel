@@ -2,14 +2,14 @@ import { FormEvent, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
-import { Calendar, CheckCircle, Send, Users } from 'lucide-react'
+import { Calendar, Send, Users } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { PageHero } from '@/components/ui/PageHero'
 import { useCategory, useTour } from '@/data/tours'
 import { getTourImage, images } from '@/lib/images'
 import { SafeImage } from '@/components/ui/SafeImage'
-
-const CONTACT_EMAIL = 'info@7desertstravel.com'
+import { sendEnquiry } from '@/lib/sendEnquiry'
+import { FormSuccess, HoneypotField, SendErrorNotice } from '@/components/ui/FormExtras'
 
 export function BookingPage() {
   const { categorySlug, tourId } = useParams<{ categorySlug: string; tourId: string }>()
@@ -24,6 +24,7 @@ export function BookingPage() {
   const [phone, setPhone] = useState('')
   const [notes, setNotes] = useState('')
   const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
 
   const image = tour && categorySlug ? tour.image ?? getTourImage(tour.id, categorySlug) : images.hero.booking
 
@@ -35,23 +36,32 @@ export function BookingPage() {
     )
   }
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const body = [
-      `Tour: ${tour.title}`,
-      `Category: ${category.title}`,
-      '',
-      `Name: ${fullName}`,
-      `Email: ${email}`,
-      `Phone: ${phone}`,
-      `Travel Date: ${travelDate}`,
-      `Number of Guests: ${guests}`,
-      '',
-      `Message: ${notes}`,
-    ].join('\n')
-    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Booking Request – ${tour.title}`)}&body=${encodeURIComponent(body)}`
-    window.location.href = mailto
-    setSent(true)
+    setStatus('sending')
+    try {
+      await sendEnquiry(
+        {
+          kind: 'booking',
+          name: fullName,
+          email,
+          subject: tour.title,
+          fields: [
+            ['Tour', tour.title],
+            ['Category', category.title],
+            ['Phone', phone],
+            ['Travel Date', travelDate],
+            ['Number of Guests', String(guests)],
+          ],
+          message: notes,
+        },
+        e.currentTarget,
+      )
+      setStatus('idle')
+      setSent(true)
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -61,21 +71,12 @@ export function BookingPage() {
       <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-[1fr_380px] lg:gap-12">
           {sent ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="-mt-8 flex flex-col items-center gap-4 rounded-3xl border border-green-200 bg-white p-12 text-center shadow-xl lg:-mt-12"
-            >
-              <CheckCircle className="h-16 w-16 text-green-500" />
-              <p className="font-display text-2xl font-bold text-sand-900">{t('booking.success')}</p>
-              <button
-                type="button"
-                onClick={() => setSent(false)}
-                className="mt-2 text-sm text-sand-500 underline hover:text-gold-600"
-              >
-                Send another request
-              </button>
-            </motion.div>
+            <FormSuccess
+              title={t('booking.success')}
+              resetLabel="Send another request"
+              onReset={() => setSent(false)}
+              className="-mt-8 lg:-mt-12"
+            />
           ) : (
             <motion.form
               initial={{ opacity: 0, y: 16 }}
@@ -118,9 +119,12 @@ export function BookingPage() {
                 <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className="input-field resize-none" />
               </label>
 
-              <Button type="submit" className="w-full gap-2">
+              <HoneypotField />
+              {status === 'error' && <SendErrorNotice />}
+
+              <Button type="submit" className="w-full gap-2" disabled={status === 'sending'}>
                 <Send className="h-4 w-4" />
-                {t('booking.submit')}
+                {status === 'sending' ? t('form.sending', 'Sending…') : t('booking.submit')}
               </Button>
             </motion.form>
           )}

@@ -75,7 +75,7 @@
     "message": "Mesajınız",
     "messagePlaceholder": "Səyahət tarixləri, qrup ölçüsü və maraqlarınızı yazın…",
     "submit": "Mesaj göndər",
-    "success": "Təşəkkürlər! E-poçt tətbiqiniz mesajla açılmalıdır. Tezliklə cavab verəcəyik.",
+    "success": "Təşəkkürlər! Mesajınız göndərildi. Tezliklə cavab verəcəyik.",
     "mailBodyIntro": "7 Deserts saytından sorğu:",
     "emailLabel": "E-poçt",
     "phoneLabel": "Telefon",
@@ -91,5 +91,9 @@
   },
   "whatsapp": "WhatsApp-da yazın",
   "loading": "Yüklənir...",
-  "error": "Xəta baş verdi"
+  "error": "Xəta baş verdi",
+  "form": {
+    "sending": "Göndərilir…",
+    "sendError": "Təəssüf ki, mesajınızı göndərə bilmədik. Yenidən cəhd edin və ya bizə yazın:"
+  }
 }

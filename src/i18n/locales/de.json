@@ -146,7 +146,7 @@
     "message": "Ihre Nachricht",
     "messagePlaceholder": "Teilen Sie uns Reisedaten, Gruppengröße und Interessen mit…",
     "submit": "Nachricht senden",
-    "success": "Danke! Ihre E-Mail-App sollte sich mit der fertigen Nachricht öffnen. Wir melden uns bald.",
+    "success": "Danke! Ihre Nachricht wurde gesendet. Wir melden uns so bald wie möglich.",
     "mailBodyIntro": "Anfrage von der 7 Deserts Website:",
     "emailLabel": "E-Mail",
     "phoneLabel": "Telefon",
@@ -187,5 +187,9 @@
   },
   "whatsapp": "Per WhatsApp chatten",
   "loading": "Wird geladen...",
-  "error": "Ein Fehler ist aufgetreten"
+  "error": "Ein Fehler ist aufgetreten",
+  "form": {
+    "sending": "Wird gesendet…",
+    "sendError": "Leider konnte Ihre Nachricht nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns an"
+  }
 }

@@ -2,7 +2,7 @@ import { FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import {
-  CheckCircle, Send, Map, Award, Shield,
+  Send, Map, Award, Shield,
   Star, Users, Globe, Leaf
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -10,8 +10,8 @@ import { PageHero } from '@/components/ui/PageHero'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { SafeImage } from '@/components/ui/SafeImage'
 import { images } from '@/lib/images'
-
-const CONTACT_EMAIL = 'info@7desertstravel.com'
+import { sendEnquiry } from '@/lib/sendEnquiry'
+import { FormSuccess, HoneypotField, SendErrorNotice } from '@/components/ui/FormExtras'
 
 export function TailoredTripsPage() {
   const { t } = useTranslation()
@@ -20,24 +20,32 @@ export function TailoredTripsPage() {
     guests: '2', notes: '',
   })
   const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const body = [
-      'Tailor-Made Trip Request – 7 Deserts Travel',
-      '',
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      `WhatsApp: ${form.whatsapp}`,
-      `Travel Dates: ${form.dates}`,
-      `Duration: ${form.duration}`,
-      `Number of Guests: ${form.guests}`,
-      '',
-      `Message: ${form.notes}`,
-    ].join('\n')
-    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Tailor-Made Trip Request – 7 Deserts')}&body=${encodeURIComponent(body)}`
-    window.location.href = mailto
-    setSent(true)
+    setStatus('sending')
+    try {
+      await sendEnquiry(
+        {
+          kind: 'tailored',
+          name: form.name,
+          email: form.email,
+          fields: [
+            ['WhatsApp', form.whatsapp],
+            ['Travel Dates', form.dates],
+            ['Duration', form.duration],
+            ['Number of Guests', form.guests],
+          ],
+          message: form.notes,
+        },
+        e.currentTarget,
+      )
+      setStatus('idle')
+      setSent(true)
+    } catch {
+      setStatus('error')
+    }
   }
 
   const features = [
@@ -106,22 +114,13 @@ export function TailoredTripsPage() {
           </div>
 
           {sent ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="relative flex flex-col items-center gap-4 bg-white p-12 text-center shadow-2xl rounded-3xl"
-            >
-              <CheckCircle className="h-16 w-16 text-green-500" />
-              <p className="font-display text-2xl font-bold text-sand-900">{t('home.planSuccess')}</p>
-              <p className="text-sand-500">We'll create a personalised itinerary and reach out within 24 hours.</p>
-              <button
-                type="button"
-                onClick={() => setSent(false)}
-                className="mt-2 text-sm text-sand-400 underline"
-              >
-                Submit another request
-              </button>
-            </motion.div>
+            <FormSuccess
+              title={t('home.planSuccess')}
+              text="We'll create a personalised itinerary and reach out within 24 hours."
+              resetLabel="Submit another request"
+              onReset={() => setSent(false)}
+              className="shadow-2xl"
+            />
           ) : (
             <form
               onSubmit={onSubmit}
@@ -185,9 +184,12 @@ export function TailoredTripsPage() {
                 />
               </label>
 
-              <Button type="submit" className="mt-6 w-full gap-2 text-base">
+              <HoneypotField />
+              {status === 'error' && <div className="mt-5"><SendErrorNotice /></div>}
+
+              <Button type="submit" className="mt-6 w-full gap-2 text-base" disabled={status === 'sending'}>
                 <Send className="h-4 w-4" />
-                {t('home.planSubmit')}
+                {status === 'sending' ? t('form.sending', 'Sending…') : t('home.planSubmit')}
               </Button>
             </form>
           )}
